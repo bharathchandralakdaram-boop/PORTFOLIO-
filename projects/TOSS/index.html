@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Toss Game</title>
+    <style>
+        body{
+            background: linear-gradient(45deg,red, green, blue, yellow);
+            height: 100vh;
+            text-align: center;
+            color: white;
+        }
+        img{
+            background: transparent;
+            overflow: hidden;
+            height: 100px;
+            width: 100px;
+            border-radius: 50%;
+             transition: transform 0.6s ease-in-out;
+        }
+        button{
+            height: 35px;
+            width: 70px;
+            border-radius: 10px;
+            background-color: antiquewhite;
+            font-weight: bold;
+
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+    <h2>Simple Toss Game</h2>
+    <img src="images/image.png" height="100px" width="100px">
+    <br>
+    <br>
+
+    <button id="headsBtn">Heads</button>
+    <button id="tailsBtn">Tails</button>
+    
+    <h3 id="result"></h3>
+
+    <script>
+const result=document.getElementById('result');
+const coin=document.querySelector('img');
+let rotation=0;
+function toss(choice){const face=Math.random()<0.5?'Heads':'Tails';if(coin){rotation+=720;coin.style.transform='rotateY('+rotation+'deg)';}result.textContent='Coin: '+face+' — '+(choice===face?'You win!':'Try again!');}
+document.getElementById('headsBtn').addEventListener('click',()=>toss('Heads'));
+document.getElementById('tailsBtn').addEventListener('click',()=>toss('Tails'));
+</script>
+
+
+</body>
+</html>
